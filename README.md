@@ -11,7 +11,7 @@
 
 Deploying **Gemma 4 26B A4B** (`25.8B` total parameters, `128` routed MoE experts / `top-8` active per layer) locally on a single **NVIDIA RTX 4080 SUPER (16,376 MiB VRAM)** faces a memory wall with the official QAT `Q4_0` checkpoint (**Official C**: `14.439 GB` text GGUF, `13,755.42 MiB` CUDA weight buffer), which leaves essentially zero headroom even at `8K` F16 KV context (`15,587–15,863 MiB` device peak across recorded 8K runs).
 
-The goal was to compress text weights enough to support full GPU offload (`31/31` layers) up to a **64K F16 KV context allocation** (`n_ctx=65,536`) with stable generation speed while auditing not just perplexity/KL, but real English/Korean/Japanese translation fidelity and structured formatting.
+The goal was to compress text weights enough to run with 31/31 layers GPU-offloaded and up to a **64K F16 KV context allocation** (`n_ctx=65,536`) with stable generation speed while auditing not just perplexity/KL, but real English/Korean/Japanese translation fidelity and structured formatting.
 
 ## 2. File-Size Reduction vs. Official C (`-20.67%`)
 
@@ -22,7 +22,7 @@ The goal was to compress text weights enough to support full GPU offload (`31/31
 ## 3. CUDA Weight-Buffer Reduction vs. `M1` (`-918 MiB`)
 
 - Against the unpadded 3.93-bpw practical baseline **`M1`** (`Q3_K` PTQ `gate_up` + `C` `Q4_0` `down`, `12.417 GB`), `D36-Hybrid` reduced the measured **CUDA weight buffer by `917.82 MiB` (~`918 MiB`)**: from `11,826.98 MiB` to **`10,909.16 MiB`**.
-- Both `M1` and `D36-Hybrid` completed full `31/31` GPU offload at `n_ctx = 65,536` (F16 KV) and evaluated `49,127` prompt tokens in separate long-input runs. At 64K, `D36-Hybrid` kept device peak VRAM around **`13,983 MiB`** (`tg128` at `165.9 tok/s`) and **`13,997 MiB`** after 49,127 prompt tokens (`129.1 tok/s`), versus `14,901 / 14,915 MiB` (`160.6 / 127.4 tok/s`) for `M1`. In the one-time final evaluation (`8K`), job-level generation wall times for `D36-Hybrid` were ~`2–4%` shorter than `M1` (GPU sharing unconfirmed).
+- Both `M1` and `D36-Hybrid` ran with 31/31 layers GPU-offloaded at `n_ctx = 65,536` (F16 KV) and evaluated `49,127` prompt tokens in separate long-input runs. At 64K, `D36-Hybrid` kept device peak VRAM around **`13,983 MiB`** (`tg128` at `165.9 tok/s`) and **`13,997 MiB`** after 49,127 prompt tokens (`129.1 tok/s`), versus `14,901 / 14,915 MiB` (`160.6 / 127.4 tok/s`) for `M1`. In the one-time final evaluation (`8K`), job-level generation wall times for `D36-Hybrid` were ~`2–4%` shorter than `M1` (GPU sharing unconfirmed).
 
 ## 4. Final Model Selection & Evaluation Limits
 
@@ -31,7 +31,7 @@ The goal was to compress text weights enough to support full GPU offload (`31/31
   - **`D36-Hybrid` (`3.626668 orig_bpw`) — Lower-Memory Alternative:** Resource-motivated alternative (`-918 MiB` weights, 64K headroom). Quality parity was **not** demonstrated under internal decision rules fixed before the one-time final run.
   - **`MP34-Local`, `Native704-Q2K`, `N704_3L_B` (`NO PROMOTE`, recipe only) — Unpromoted Research Models:** Explored down to `3.39–3.54 orig_bpw`; none cleared internal promotion criteria.
 - **One-Time Final Holdout Summary (`M1` vs. `D36-Hybrid`):**
-  - **Reasoning (`ARC-221`, `GSM-300`):** `ARC` `212/221 (95.9%)` vs `207/221 (93.7%)`, `Δ -2.3%p [-5.0, +0.5]`, `p = 0.18`; `GSM` `291/300 (97.0%)` vs `292/300 (97.3%)`, `Δ +0.3%p [-0.7, +1.7]`, `p = 1.0`. Both are statistically **indeterminate** (non-significance is not evidence of equivalence).
+  - **Reasoning (`ARC-221`, `GSM-300`):** `ARC` `212/221 (95.9%)` vs `207/221 (93.7%)`, `Δ -2.3%p [-5.0, +0.5]`, `p = 0.18`; `GSM` `291/300 (97.0%)` vs `292/300 (97.3%)`, `Δ +0.3%p [-0.7, +1.7]`, `p = 1.0`. Both comparisons are statistically **indeterminate**. Non-significant results do not establish equivalence; statistical power may be limited.
   - **Automated vs. Blinded Translation:** On the **full 112 NTREX passages per language (`224` total)**, `D36-Hybrid` had higher corpus chrF (`KO 35.68 vs 35.23 p=0.008`; `JA 39.84 vs 38.98 p<0.001`) and fewer Japanese formatting errors (`11 vs 23 p=0.0075`; `KO 4 vs 12 p=0.057`, not significant). On the **30-passage-per-language subset** used for blinded model review, `D36-Hybrid` still led in `chrF` (`KO 35.62 vs 35.25`; `JA 39.37 vs 38.12`) and valid formatting (`KO 29 vs 27`; `JA 29 vs 26`), yet preference leaned toward `M1` (`13:9` KO, `8` ties, `p=0.52`; `11:7` JA, `12` ties, `p=0.48`; `major+` `9 vs 13` KO, `9 vs 7` JA). Across 10 blinded BBC `ja→ko` segments (`193` lines), preferences were `3:3` (`4` ties; `M1` had 1 major name error vs 0 for `D36-Hybrid`; too few to establish parity).
   - **Key Limitations:**
     - **No final Wiki NLL/KL holdout was run;** all NLL/KL figures in this repository are development-set measurements.

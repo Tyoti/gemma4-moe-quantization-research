@@ -28,7 +28,7 @@ pipeline_tag: text-generation
 
 ## 1. Model Overview
 
-**`D36-Hybrid`** (`Gemma4-26B-A4B-D36-Hybrid-pad768.gguf`) is a memory-constrained mixed-precision GGUF quantization of **Google Gemma 4 26B A4B** (`25.8B` total parameters, `128` routed experts / `top-8` active per token) engineered to run **100% offloaded (`31/31` layers) with a 64K F16 KV context allocation on a single 16 GB consumer GPU**.
+**`D36-Hybrid`** (`Gemma4-26B-A4B-D36-Hybrid-pad768.gguf`) is a memory-constrained mixed-precision GGUF quantization of **Google Gemma 4 26B A4B** (`25.8B` total parameters, `128` routed experts / `top-8` active per token) engineered to run **with 31/31 layers GPU-offloaded and a 64K F16 KV context allocation on a single 16 GB consumer GPU**.
 
 - **Upstream Base Checkpoints & License:**
   - `google/gemma-4-26B-A4B-it-qat-q4_0-unquantized` (commit `f1e06dc520982d9b9edd76859fdb7ab209449949`, **Apache 2.0**)
@@ -49,7 +49,7 @@ pipeline_tag: text-generation
 
 ## 3. Verified Footprint & Evaluation Scope
 
-Measured on a single **NVIDIA RTX 4080 SUPER (`16,376 MiB` VRAM)** (`31/31` GPU layers offloaded):
+Measured on a single **NVIDIA RTX 4080 SUPER (`16,376 MiB` VRAM)** (31/31 layers GPU-offloaded):
 
 | Metric | Official `C` (`4.573 bpw`) | `M1` (`3.932 bpw`) | `D36-Hybrid` (`3.627 bpw`) |
 |---|---:|---:|---:|
@@ -65,5 +65,5 @@ Measured on a single **NVIDIA RTX 4080 SUPER (`16,376 MiB` VRAM)** (`31/31` GPU 
 ## 4. Evaluation and Runtime Limits
 
 - **Text-Only Verification:** Only **text-generation** (`EN`/`KO`/`JA` translation, reasoning, and instruction following in non-thinking mode) was tested. **Multimodal vision (`mmproj`), audio, or tool-calling capabilities were NOT verified and are NOT claimed supported.**
-- **Quality Parity Not Demonstrated & Model-Based Evaluation Limits:** Under the internal decision rules fixed before the final run, neither reasoning nor blinded semantic comparisons demonstrated quality equivalence (`p > 0.05` reflects insufficient power, not parity). All blinded reviewers and the aggregating reviewer came from a single LLM family (`model_review_not_human`), so shared systematic biases cannot be ruled out even with high inter-reviewer `κ`; no human evaluation was performed. `M1` remains the primary baseline when VRAM headroom permits.
+- **Quality Parity Not Demonstrated & Model-Based Evaluation Limits:** Under the internal decision rules fixed before the final run, neither reasoning nor blinded semantic comparisons demonstrated quality equivalence. Non-significant results do not establish equivalence; statistical power may be limited. All blinded reviewers and the aggregating reviewer came from a single LLM family (`model_review_not_human`), so shared systematic biases cannot be ruled out even with high inter-reviewer `κ`; no human evaluation was performed. `M1` remains the primary baseline when VRAM headroom permits.
 - **Padding Compatibility:** Requires a `llama.cpp` build supporting `gemma4.expert_feed_forward_length = 768` (native encoding tested with `llama.cpp b12720`; CUDA serving evaluated with LM Studio packaged `llama.cpp 2.83.0`).
