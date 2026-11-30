@@ -20,9 +20,9 @@ library_name: gguf
 pipeline_tag: text-generation
 ---
 
-# Model Card (Draft): Gemma 4 26B A4B — `D36-Hybrid` (`3.627 orig_bpw` GGUF)
+# Model Card: Gemma 4 26B A4B — `D36-Hybrid` (`3.627 orig_bpw` GGUF)
 
-> **Draft Notice (Unofficial Gemma 4 Research Derivative):** This model card is staged as a **draft** prior to any approved public release. **No GGUF weights have been uploaded or published to Hugging Face.** This is an unofficial mixed-precision research derivative built from upstream Google Gemma 4 checkpoints, not an official Google release.
+> **Unofficial Gemma 4 research derivative.** This mixed-precision GGUF was built from upstream Google Gemma 4 checkpoints and is maintained by Tyoti.
 
 [Technical report](https://github.com/Tyoti/gemma4-moe-quantization-research/blob/main/reports/TECHNICAL_REPORT.md)
 
