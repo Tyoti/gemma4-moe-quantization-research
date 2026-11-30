@@ -1,0 +1,14 @@
+benchmark,metric,evaluation_type,m1_value,d36_hybrid_value,paired_stat,p_value,inter_model_agreement_kappa,rule_verdict
+ARC_Challenge_221,Correct / Total,Automated Exact Match,212/221 (95.9%),207/221 (93.7%),gain/loss = 2/7; diff -2.3%p [-5.0 +0.5],0.18,,Indeterminate (direction: M1)
+GSM8K_300,Correct / Total,Automated Exact Match,291/300 (97.0%),292/300 (97.3%),gain/loss = 2/1; diff +0.3%p [-0.7 +1.7],1.00,,Indeterminate
+NTREX_EN2KO_112,Corpus chrF,Automated,35.23,35.68,Mean paired passage delta +0.453 [+0.129 +0.771],0.00765,,D36-Hybrid higher corpus chrF
+NTREX_EN2KO_112,Format Errors,Automated Format Check,12,4,McNemar,0.05737,,Not significant (direction: D36-Hybrid)
+NTREX_EN2JA_112,Corpus chrF,Automated,38.98,39.84,Mean paired passage delta +0.840 [+0.467 +1.221],0.00005,,D36-Hybrid higher corpus chrF
+NTREX_EN2JA_112,Format Errors,Automated Format Check,23,11,McNemar,0.0075,,D36-Hybrid fewer format errors
+NTREX_EN2KO_30_Consensus,Fidelity Preference (M1:Hybrid:Tie),Blinded Model Review (NOT human),13,9 (8 ties),Sign test,0.52,inter-model (same model family): pref kappa=0.60; major kappa=0.78; weighted kappa=0.83,Indeterminate (direction: M1)
+NTREX_EN2KO_30_Consensus,Major+ Error Passages / Unique Major+,Blinded Model Review (NOT human),9 / unique 2,13 / unique 6,McNemar,0.29,,Indeterminate (direction: M1)
+NTREX_EN2JA_30_Consensus,Fidelity Preference (M1:Hybrid:Tie),Blinded Model Review (NOT human),11,7 (12 ties),Sign test,0.48,inter-model (same model family): pref kappa=0.60; major kappa=0.86; weighted kappa=0.88,Indeterminate (direction: M1)
+NTREX_EN2JA_30_Consensus,Major+ Error Passages / Unique Major+,Blinded Model Review (NOT human),9 / unique 3,7 / unique 2,,,,Indeterminate
+Runtime_CUDA_Resources,GPU Weight Buffer (MiB),Measured llama.cpp Final Logs,11827,10909,-918 MiB,,,
+Runtime_Final_Wall_Seconds,GSM / KO / JA generation job wall time (s),Measured Final Run,503 / 375 / 343,485 / 364 / 337,-2% to -4% shorter wall time,,,Observed in Phase 8 final at n_ctx=8192. GPU sharing unconfirmed
+BBC_JA2KO_Practical_193,Blinded Preference (M1:Hybrid:Tie) & Kept Lines,Blinded Model Review (NOT human),3 (193/193 lines),3 (193/193 lines),4 ties across 10 segments,,,"3:3 (4 ties) over 10 segments; no difference detected (M1: 1 major name error, Hybrid: 0; too few to establish parity)"

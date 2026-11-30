@@ -1,0 +1,8 @@
+experiment,scope,activation_mode,gpu_alloc_peak_mib,gpu_reserved_peak_mib,device_vram_peak_mib,host_rss_peak_mib,cpu_dequant_load_s,gpu_compute_and_head_s,total_wall_s,grad_cos_or_accuracy,outcome_note
+Phase9F_Stage0_Q8_AB,L6 single-layer 512-tok batch,Legacy Q8_1 max-loc,,,,,,,,h_nonzero_frac=0.02865,Gradient path through the block scale at max-absolute-value positions
+Phase9F_Stage0_Q8_AB,L6 single-layer 512-tok batch,Identity STE Q8_1,,,,,,,,h_nonzero_frac=0.91667,Simulated forward matched exactly. Incoming gradient passed through unchanged
+Phase9F_Stage1a_2Block,L28-L29 FP32 chained vs full,Continuous FP32,8068.16,8110.0,,,,,98.33,grad_max_abs_diff=0.0 (rel_l2=0.0),"At eps=1e-6, local directional finite-difference relative error=8.15e-5"
+Phase9F_Stage1a_2Block,L28-L29 BF16 chained,Continuous BF16,2850.64,3510.0,,,,,70.02,cos_vs_fp32=0.999926,Gradient cosine against the 2-block FP32 continuous reference
+Phase9F_Stage1b_23Block,"L7-L29 frozen suffix, 120 tokens",Continuous BF16,3073.9,3530.0,4751,,633.29,8.23,684.73,final_hidden_forward_cos_vs_native=0.999828,Finite BF16 suffix VJP without a full-autograd reference. About 92.5% wall time in CPU GGUF dequantization
+Phase9F_Stage1b_23Block,"L7-L29 frozen suffix, 120 tokens",Identity-Q8 BF16,3077.1,3530.0,4737,,630.92,8.73,683.17,final_hidden_forward_cos_vs_native=0.999785,Finite BF16 suffix VJP without a full-autograd reference
+Phase9F_Stage1b_23Block,"L7-L29 frozen suffix, 103 tokens",Continuous BF16,3064.5,3524.0,4731,,631.97,6.77,682.21,final_hidden_forward_cos_vs_native=0.999830,Finite BF16 suffix VJP without a full-autograd reference

@@ -1,0 +1,40 @@
+Gemma 4 26B A4B Mixed-Precision Quantization Research
+Copyright 2026 Tyoti
+
+Upstream Gemma checkpoints by Google DeepMind
+Apache License, Version 2.0
+Official license: https://ai.google.dev/gemma/docs/gemma_4_license
+
+- Model A (reference): google/gemma-4-26B-A4B-it
+  Revision: 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+  Pinned card: https://huggingface.co/google/gemma-4-26B-A4B-it/blob/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/README.md
+- Model B (BF16 donor): google/gemma-4-26B-A4B-it-qat-q4_0-unquantized
+  Revision: f1e06dc520982d9b9edd76859fdb7ab209449949
+  Pinned card: https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-unquantized/blob/f1e06dc520982d9b9edd76859fdb7ab209449949/README.md
+- Model C (official GGUF): google/gemma-4-26B-A4B-it-qat-q4_0-gguf
+  Revision: d1c082be9cf3c8a514acf63b8761f4b41935842e
+  Pinned card: https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-gguf/blob/d1c082be9cf3c8a514acf63b8761f4b41935842e/README.md
+
+Changes to the research model files
+- M1 keeps Native-704 and replaces all 30 gate/up tensors with uncalibrated
+  Q3_K PTQ from B. It preserves C's Q4_0 down and all other tensor payloads.
+- D36-Hybrid changes the expert intermediate width metadata to 768. Split-half
+  gate/up and down-tail padding precede encoding. Across 30 layers, it uses
+  Q3_K gate/up from D36-QAT and imatrix-calibrated Q2_K down from D36 PTQ.
+  Other tensor payloads are copied from C.
+- The research models and modified checkpoints are outside this package.
+
+External software
+- llama.cpp / ggml b12720 (33aeb17f8) is an MIT-licensed historical
+  runtime and quantizer dependency. Copyright (c) 2023-2026 The ggml authors.
+  License: https://raw.githubusercontent.com/ggml-org/llama.cpp/33aeb17f8/LICENSE
+- The LM Studio packaged CUDA backend 2.83.0 is documented as a historical test
+  environment. Runtime binaries, ggml encoder sources, and bundled libraries
+  are outside this package. The assembly fixture imports the external gguf
+  Python package. The PyTorch and plotting dependencies are also installed separately.
+
+Project licensing scope is recorded in LICENSES_AND_PUBLICATION_CHECKLIST.md.
+
+Blinded translation judgments labeled model_review_not_human came from
+isolated model reviewers. AI coding agents assisted script engineering and
+automation under human research direction.

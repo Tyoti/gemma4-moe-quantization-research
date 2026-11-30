@@ -1,0 +1,8 @@
+model_id,role,layout,expert_ffn_len,gate_up_fmt,down_fmt,orig_bpw,file_bytes,file_gb_decimal,payload_bytes,cuda_weight_buffer_mib,dev_arc78,dev_gsm200,dev_ntrex_ko_chrf54,dev_ntrex_ko_mk54,final_holdout_evaluated,promotion_status
+C_Official,Official QAT Teacher,Native-704,704,Q4_0,Q4_0,4.572887,14439363584,14.439,14423538808,13755.42,76/78,191/200,36.27,51/54,No,Reference Teacher
+M1,Primary Baseline,Native-704,704,Q3_K (PTQ noim),Q4_0,3.931790,12417250304,12.417,12401425528,11826.98,76/78,191/200,35.44,47/54,Yes (Phase 8 final_v1),Primary Baseline
+D36_Hybrid,Lower-Memory Alternative & Low-Bit Quality Benchmark,Pad-768,768,Q3_K (QAT 30L),Q2_K (PTQ 30L),3.626668,11454854176,11.455,11439029368,10909.16,74/78,189/200,36.28,53/54,Yes (Phase 8 final_v1),Lower-Memory Alternative (Resource-Motivated; Parity Undetermined)
+MP34_Local,Unpromoted Research Model,Pad-768,768,Q3_K(17L)+Q2_K(13L),Q2_K,3.394913,10723865632,10.724,10708040824,10212.04,76/78,192/200,35.91,54/54,No,Unpromoted Research Model
+Native704_Q2K,Unpromoted Research Model (Phase 10A Student),Native-704,704,Q2_K (im704 30L),Q4_0 (C verbatim),3.441538,10870928384,10.871,10855103608,10352.29,75/78,189/200,35.60,52/54,No,Unpromoted Research Model
+N704_3L_B,Unpromoted Research Model (Recipe Only),Native-704,704,Q3_K(L24/28/29)+Q2_K(27L),Q4_0 (C verbatim),3.490564,11025560576,11.026,11009735800,10499.76,75/78,190/200,35.83,49/54,No,NO PROMOTE (Recipe Only)
+N704_6L_C,Unpromoted Research Model (Deleted Post-Stage2),Native-704,704,Q3_K(L24-29)+Q2_K(24L),Q4_0 (C verbatim),3.539589,11180192768,11.180,11164367992,,,,,,No,Unpromoted Research Model (Not Selected)
